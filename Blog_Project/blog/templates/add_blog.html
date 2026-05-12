@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block start %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Add Blog</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea name="content" rows="5" class="form-control" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Slug</label>
+            <input type="text" name="slug" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" name="image" class="form-control" required>
+        </div>
+
+        <button class="btn btn-primary">Add Blog</button>
+    </form>
+</div>
+
+{% endblock %}

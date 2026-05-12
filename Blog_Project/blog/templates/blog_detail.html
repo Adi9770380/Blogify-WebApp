@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block start %}
+<div class="container mt-5">
+    <div class="card shadow">
+        {% if blog.image %}
+        <img src="{{blog.image.url}}" class="card-img-top"  style="height:450px; object-fit:cover;">
+         {% endif %}
+        <div class="card-body">
+           
+            <h2 class="fw-bold">{{blog.title}}</h2>
+            <p class="mt-3">
+                {{blog.content}}
+            </p>
+                        <p class="text-muted small">
+                {{ blog.created_at|date:"F d, Y" }}
+            </p>
+            {% if request.user == blog.user %}
+<a href="{% url 'update_blog' blog.id %}" class="btn btn-success btn-sm mt-2">
+    Edit
+</a>
+
+<a href="{% url 'delete_blog' blog.id %}" class="btn btn-danger btn-sm mt-2">
+    Delete
+</a>
+{% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
